@@ -27,6 +27,11 @@ const getServiceById = async (req, res) => {
     if (!service) {
       return res.status(404).json({ message: "Service not found" });
     }
+    //  if (!updatedService) {
+    //   const error = new Error("Service not found");
+    //   error.statusCode = 404;
+    //   throw error;
+    // } if we use error handling globally....
 
     // Send the service details back to the client
     res.status(200).json(service);
