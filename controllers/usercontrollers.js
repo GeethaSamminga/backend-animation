@@ -5,7 +5,6 @@ const jwt = require("jsonwebtoken");
 const { sendEmail } = require("../utilis/emailservice");
 const JWT_SECRET = process.env.JWT_SECRET;
 
-// register
 const registerUser = async (req, res) => {
   const { FirstName, LastName, email, phoneNumber, password, confirmpassword } =
     req.body;
@@ -52,7 +51,6 @@ const registerUser = async (req, res) => {
   }
 };
 
-// verify otp
 const verifyOtp = async (req, res) => {
   const { otp } = req.body;
 
@@ -73,25 +71,24 @@ const verifyOtp = async (req, res) => {
   }
 };
 
-// login
+
 loginUser = async (req, res) => {
   const { email, password } = req.body;
   try {
-    // Check if the user exists
+
     const user = await User.findOne({ email });
     if (!user) {
       console.log("User not found with email:", email);
       return res.status(404).json({ message: "User not found" });
     }
 
-    // Check if the password is correct
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       console.log("Invalid credentials for email:", email);
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    // Generate a token
+  
     const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, {
       expiresIn: "1d",
     });
@@ -112,7 +109,7 @@ loginUser = async (req, res) => {
   }
 };
 
-// get single user
+
 getUserById = async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
@@ -124,7 +121,6 @@ getUserById = async (req, res) => {
     res.status(500).json({ message: "Failed to get User", error });
   }
 };
-// get all users only admin
 getAllUsers = async (req, res) => {
   try {
     const users = await User.find();
@@ -134,7 +130,6 @@ getAllUsers = async (req, res) => {
   }
 };
 
-// update user
 updateUser = async (req, res) => {
   try {
     const user = await User.findByIdAndUpdate(req.params.id, req.body, {
@@ -149,7 +144,6 @@ updateUser = async (req, res) => {
   }
 };
 
-// delete user
 deleteUser = async (req, res) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
@@ -162,7 +156,7 @@ deleteUser = async (req, res) => {
   }
 };
 
-// logout
+
 const Userlogout = (req, res) => {
   res
     .status(200)
@@ -176,7 +170,7 @@ const Userlogout = (req, res) => {
       message: "Logged out successfully",
     });
 };
-// forget password
+
 const forgetPassword = async (req, res) => {
   const { email } = req.body;
 
@@ -188,7 +182,7 @@ const forgetPassword = async (req, res) => {
         .json({ message: "User not found with this email address." });
     }
 
-    // Generate reset token
+   
     const resetToken = Math.floor(100000 + Math.random() * 900000).toString();
     // const resetToken = crypto.randomBytes(32).toString("hex");
     user.resetPasswordToken = resetToken;
@@ -227,12 +221,11 @@ const resetPassword = async (req, res) => {
   const { resetToken } = req.params;
 
   try {
-    // Check if both passwords match
     if (password !== confirmpassword) {
       return res.status(400).json({ message: "Passwords do not match" });
     }
 
-    // Find the user with the reset token
+
     const user = await User.findOne({ resetPasswordToken: resetToken });
 
     if (!user) {
@@ -241,15 +234,14 @@ const resetPassword = async (req, res) => {
         .json({ message: "Invalid or expired reset token" });
     }
 
-    // Check if the token has expired (1 hour expiry time)
+  
     if (user.resetPasswordExpire < Date.now()) {
       return res.status(400).json({ message: "Reset token has expired" });
     }
 
-    // Hash new password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Update user's password
+
     user.password = hashedPassword;
     user.confirmpassword = hashedPassword;
     user.resetPasswordToken = null;
@@ -257,7 +249,7 @@ const resetPassword = async (req, res) => {
 
     await user.save();
 
-    // Send email confirmation
+   
     const emailContent = `Hi ${user.FirstName} ${user.LastName},<br><br>
     Your password has been successfully reset. You can now log in with your new password.<br><br>
     If you did not request a password reset, please contact support immediately.<br><br>

@@ -1,16 +1,15 @@
 const Request = require("../models/request");
-const { sendEmail } = require("../utilis/emailservice"); // Import your existing sendEmail function
+const { sendEmail } = require("../utilis/emailservice"); 
 require("dotenv").config();
 const createRequest = async (req, res) => {
   const { name, email, message, serviceId } = req.body;
 
-  try {
-    // Check if all required fields are present
+  try {console.log("REQ BODY:", req.body);
+
     if (!name || !email || !message || !serviceId) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    // Create the new request document
     const newRequest = new Request({
       name,
       email,
@@ -18,15 +17,11 @@ const createRequest = async (req, res) => {
       serviceId,
     });
     console.log(name, email, message, serviceId);
-    // Save the new request to the database
     await newRequest.save();
 
-    // Send email to the user
     const userEmailContent = `Hi ${name},\n\nThank you for submitting your custom animation request! We will get back to you soon.\n\nBest regards,\nYour Team`;
 
     await sendEmail(email, "Your Custom Animation Request", userEmailContent);
-
-    // Send email to the admin
 
     const adminEmail = process.env.EMAIL_USER;
     const adminName = adminEmail.split("@")[0].split(".")[0];

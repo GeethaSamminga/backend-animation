@@ -8,7 +8,7 @@ const AnimationSchema = new mongoose.Schema({
   category: {
     type: String,
     required: true,
-    enum: ["Wildlife", "Pets", "Mythical Creatures", "Others"], // Example categories
+    enum: ["Wildlife", "Pets", "Mythical Creatures", "Others"], 
   },
   description: {
     type: String,
@@ -23,7 +23,7 @@ const AnimationSchema = new mongoose.Schema({
     required: true,
   },
   techniques: {
-    type: [String], // Array of techniques (e.g., "Blender", "Maya")
+    type: [String], 
     default: [],
   },
   createdAt: {

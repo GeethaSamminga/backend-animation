@@ -1,6 +1,5 @@
 const Animation = require("../models/gallery");
 
-// Add a new animation
 const addAnimation = async (req, res) => {
   try {
     const { title, category, description, public_id, secure_url, techniques } =
@@ -33,7 +32,7 @@ const addAnimation = async (req, res) => {
   }
 };
 
-// Get all animations
+
 const getAnimations = async (req, res) => {
   try {
     const animations = await Animation.find();
@@ -44,7 +43,7 @@ const getAnimations = async (req, res) => {
   }
 };
 
-// Get animations by category
+
 const getAnimationsByCategory = async (req, res) => {
   try {
     const { category } = req.params;
@@ -62,7 +61,7 @@ const getAnimationsByCategory = async (req, res) => {
   }
 };
 
-// Get a single animation by ID
+
 const getAnimationById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -80,7 +79,7 @@ const getAnimationById = async (req, res) => {
   }
 };
 
-// Update animation details
+
 const updateAnimation = async (req, res) => {
   try {
     const { id } = req.params;
@@ -107,7 +106,7 @@ const updateAnimation = async (req, res) => {
   }
 };
 
-// Delete animation
+
 const deleteAnimation = async (req, res) => {
   try {
     const { id } = req.params;

@@ -9,7 +9,7 @@ exports.getAllFAQs = async (req, res) => {
   }
 };
 
-// Create a new FAQ
+
 exports.createFAQ = async (req, res) => {
   const { question, answer } = req.body;
 
@@ -28,7 +28,7 @@ exports.createFAQ = async (req, res) => {
   }
 };
 
-// Update an existing FAQ
+
 exports.updateFAQ = async (req, res) => {
   const { id } = req.params;
   const { question, answer } = req.body;
@@ -48,7 +48,7 @@ exports.updateFAQ = async (req, res) => {
   }
 };
 
-// Delete an FAQ
+
 exports.deleteFAQ = async (req, res) => {
   const { id } = req.params;
 

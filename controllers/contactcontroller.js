@@ -1,17 +1,15 @@
 const Contact = require("../models/contact");
 const { sendEmail } = require("../utilis/emailservice");
 require("dotenv").config();
-// Controller for handling contact form submission
+
 const submitContactForm = async (req, res) => {
   try {
     const { fullName, email, subject, message, question } = req.body;
 
-    // Validate fields
     if (!fullName || !email || !subject || !message) {
       return res.status(400).json({ error: "All fields are required." });
     }
 
-    // Save to MongoDB
     const contact = new Contact({
       fullName,
       email,
@@ -21,14 +19,11 @@ const submitContactForm = async (req, res) => {
     });
     await contact.save();
 
-    // Prepare email content
     const emailSubject = "Thank you for contacting us!";
     const emailText = `Hi ${fullName},\n\nThank you for reaching out! We have received your message:\n\n"${message}"\n\nOur team will get back to you shortly.\n\nBest regards,\nTeam`;
 
-    // Send confirmation email
     await sendEmail(email, emailSubject, emailText);
 
-    // for admin
     const adminEmail = process.env.EMAIL_USER;
     const adminName = adminEmail.split("@")[0].split(".")[0];
     const adminSubject = "New Contact Form Submission";
